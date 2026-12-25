@@ -45,7 +45,11 @@
 (with-eval-after-load 'magit
   (fullframe magit-status magit-mode-quit-window))
 
-(when (maybe-require-package 'git-commit)
+;; git-commit.el now ships inside the magit package; there is no
+;; standalone `git-commit' package on MELPA anymore, so just require
+;; the library from magit's package directory.
+(when (locate-library "git-commit")
+  (require 'git-commit)
   (add-hook 'git-commit-mode-hook 'goto-address-mode))
 
 
